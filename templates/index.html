@@ -8,7 +8,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BioSecurePay - Interesse no App</title>
     <style>
-        /* Estilos aqui... */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px; /* Espaço entre os campos e a câmera */
+        }
+
+        label {
+            margin-bottom: 5px;
+        }
+
+        input {
+            margin-bottom: 10px;
+            padding: 8px;
+        }
+
+        small {
+            font-size: 80%;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        input[type="tel"] {
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Estilo para a caixa da câmera e mensagem */
+        #camera-box {
+            border: 2px solid #ddd;
+            padding: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        #start-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            color: #888;
+        }
+
+        /* Estilo para os botões abaixo da câmera */
+        #camera-buttons {
+            display: flex;
+            flex-direction: column; /* Ajuste para empilhar os botões verticalmente */
+            align-items: center; /* Centralizar os botões */
+            gap: 10px; /* Espaço entre os botões */
+        }
+
+        #camera-buttons button {
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #camera-buttons button:hover {
+            background-color: #45a049;
+        }
 
         /* Estilo para o botão do GitHub */
         #github-button {
@@ -24,18 +109,6 @@
         function pararReconhecimentoFacial() {
             fetch('/parar_reconhecimento_facial');
         }
-
-        // Adicionando funções JavaScript para salvar e enviar
-        function salvar() {
-            // Lógica para salvar o rosto reconhecido
-            // ...
-        }
-
-        function enviar() {
-            // Lógica para enviar os dados
-            // ...
-            document.getElementById("interesse-form").submit();
-        }
     </script>
 </head>
 
@@ -43,7 +116,7 @@
 
     <h1>Formulário de Interesse BioSecurePay</h1>
 
-    <form id="interesse-form" action="/interesse" method="POST">
+    <form action="/interesse" method="POST">
         <label for="nome">Nome:</label>
         <input type="text" id="nome" name="nome" required>
 
@@ -55,7 +128,7 @@
         <input type="tel" id="telefone" name="telefone" required pattern="[0-9]{13}" placeholder="Ex: 5511970603441">
         <small>Por favor, insira um número de telefone válido (apenas números).</small>
 
-        <!-- Removendo o botão de enviar do formulário -->
+        <input type="submit" value="Enviar">
     </form>
 
     <!-- Espaço para interação com a câmera -->
@@ -69,20 +142,30 @@
         <button onclick="iniciarReconhecimentoFacial()">Iniciar Reconhecimento Facial</button>
         <button onclick="pararReconhecimentoFacial()">Parar Reconhecimento Facial</button>
         <button onclick="salvar()">Salvar</button>
+        <button onclick="enviar()">Enviar</button>
     </div>
-
-    <!-- Adicione o botão "Enviar" abaixo de tudo -->
-    <button id="enviar-button" onclick="enviar()" style="background-color: #4CAF50; color: white; padding: 10px; width: 100%; cursor: pointer; margin-top: 20px;">
-        Enviar
-    </button>
 
     <!-- Adicione o botão do GitHub abaixo do formulário -->
     <a id="github-button" href="https://github.com/AstridNielsen-lab/BioSecurePay.github.io" target="_blank">
-        <button style="background-color: #4CAF50; color: white; padding: 10px; width: 100%; cursor: pointer; margin-top: 20px;">
+        <button style="background-color: #4CAF50; color: white; padding: 10px; width: 100%; cursor: pointer;">
             Ver no GitHub
         </button>
     </a>
 
+    <script>
+        // Adicionando funções JavaScript para salvar e enviar
+        function salvar() {
+            // Lógica para salvar o rosto reconhecido
+            // ...
+        }
+
+        function enviar() {
+            // Lógica para enviar os dados
+            // ...
+        }
+    </script>
+
 </body>
 
 </html>
+
